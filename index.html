@@ -445,7 +445,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   </div>
 </div>
 
-<script src="wired-core.js?v=16"></script>
+<script src="wired-core.js?v=18"></script>
 <script>
 const CARRIER_DATA = WiredCalc.CARRIER_DATA;   // 🧮 상품표 · 산식은 wired-core.js (강CRM과 같이 써요)
 
@@ -635,7 +635,8 @@ function compute() {
   let mIntPlan = tvOnly ? 0 : Math.max(0, intObj.noContract - intObj.price) * vx;
   let mTvPlan = Math.max(0, tvObj.noContract - tvObj.price);
   if (S.tvCount === 2) mTvPlan += Math.max(0, tv2Obj.noContract - tv2Obj.price);
-  let mIntBund = (bundleObj.isPenaltyWaived || bundleObj.noWirePenalty || tvOnly) ? 0 : wire;   // LG 인터넷 결합할인은 반환금 없음 (통신사 조회 확인)
+  const wPen = bundleObj.wirePen ? (bundleObj.wirePen[intObj.speed] ?? bundleObj.wirePen[500] ?? wire) : wire;   // 🩹 KT 총액: 반환금은 예전처럼 5,500 기준
+  let mIntBund = (bundleObj.isPenaltyWaived || bundleObj.noWirePenalty || tvOnly) ? 0 : wPen;   // LG 인터넷 결합할인은 반환금 없음 (통신사 조회 확인)
   if (bundleObj.hasMobilePenalty) mIntBund += mobile;
   let mTvBund = bundleObj.isPenaltyWaived ? 0 : ((CARRIER_DATA[ck] || {}).tv2FullPlan && S.tvCount === 2 && tv2Obj.price > 0 ? tvDisc - (tv2Obj.discount || 0) : tvDisc);   // 📺 SK 해지 조회: TV 결합 반환금은 1대분만
   // 🧰 장비는 공유기(인터넷 날짜) · 셋톱(TV 날짜)으로 나눠서
@@ -753,7 +754,7 @@ function render(R) {
     if (b.tvObj.price) billRows += `<tr><td>${clean(b.tvObj.name)}<span class="sub">${clean(b.stbObj.name)}</span></td><td>${won(b.tvObj.price + b.stbObj.price)}원</td></tr>`;
     if (S.tvCount === 2 && b.tv2Obj.price) billRows += `<tr><td>2번째 TV (50%)<span class="sub">${clean(b.tv2Obj.name)} + ${clean(b.stb2Obj.name)}</span></td><td>${won(b.tv2Obj.price + b.stb2Obj.price)}원</td></tr>`;
     if (R.tvDisc) billRows += `<tr class="minus"><td>TV 결합할인</td><td>-${won(R.tvDisc)}원</td></tr>`;
-    if (R.tvB) billRows += `<tr class="minus"><td>결합 TV 할인</td><td>-${won(R.tvB)}원</td></tr>`;
+    if (R.tvB) billRows += `<tr class="minus"><td>${R.sel.bundleObj.tvBundleName || '결합 TV 할인'}</td><td>-${won(R.tvB)}원</td></tr>`;
     if (R.wire) billRows += `<tr class="minus"><td>인터넷 결합할인</td><td>-${won(R.wire)}원</td></tr>`;
     if (R.mobile) billRows += `<tr class="minus"><td>모바일 결합할인<span class="sub">${clean(b.bundleObj.name)}</span></td><td>-${won(R.mobile)}원</td></tr>`;
     billRows += `<tr class="total"><td>월 실납부액</td><td>${won(R.monthly)}원</td></tr>`;
