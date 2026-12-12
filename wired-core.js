@@ -9,12 +9,13 @@
         color: '#ea580c',
         thresholdDays: 240, 
         baseDenominatorDays: 855, 
+        tv2FullPlan: true,   // 📺 2026-12 SK 해지 조회: 2번째 TV · 셋톱 요금은 반값이어도 반환금은 1대분 정상 할인으로 · TV 결합 반환금은 1대분만
         vatExNet: true,   // 💸 SK 해지 문자 확인 (2026-11): 인터넷 · 와이파이(공유기) 반환금은 부가세 뺀 할인액으로 계산 · TV · 셋톱은 부가세 포함
         btnActive: 'border-orange-500 bg-orange-50 text-orange-600 shadow-sm',
         tvTitle: '📺 Btv & 셋톱박스 선택 (3년 약정)',
         bundleTitle: '📱 SK 결합할인 선택 (3년 약정)',
         bundles: [
-          { id: 'sk_wire_only', group: 'current', name: '무선결합 미적용 (요즘우리집결합)', wireDisc: { 100: 2200, 500: 5500, 1000: 5500, 2500: 5500, 5000: 5500 }, mobileDisc: 0, desc: '인터넷(최대 -5,500원) + TV(-2,200원) 유선 결합할인 적용', default: true },
+          { id: 'sk_wire_only', group: 'current', noWirePenalty: true, name: '무선결합 미적용 (요즘우리집결합)', wireDisc: { 100: 2200, 500: 5500, 1000: 5500, 2500: 5500, 5000: 5500 }, mobileDisc: 0, desc: '인터넷(최대 -5,500원) + TV(-2,200원) 유선 결합할인 적용', default: true },
           { id: 'sk_family', group: 'current', name: '요즘 가족 결합 (유무선 결합)', noWirePenalty: true, wireDisc: { 100: 4400, 500: 11000, 1000: 13200, 2500: 13200, 5000: 13200 }, tvBundleDisc: 1100, mobileDisc: 0, mobileByLines: { 100: [3500, 7000, 18000, 18000, 18000], 500: [3500, 7000, 18000, 24000, 24000], 1000: [3500, 7000, 18000, 24000, 24000] }, desc: '인터넷 할인 (100M 4,400 · 500M 11,000 · 1G 13,200) + TV 있으면 1,100 · 휴대폰 할인은 결합 회선 수로 (휴대폰 요금에서)' },   // 2026-11-25 SK 청약 화면: 100M · 1G 인터넷 할인 · 휴대폰 회선 수별 합계 (500M 2회선 이상은 1G와 같다고 봄)   // 📺 2026-11 SK 청약 화면 확인 (500M): 인터넷 −11,000 · TV −1,100 · 모바일(라이트39) −3,500 — 100M · 1G 나눔은 예전 합계(4,400 · 13,200)에서 TV 1,100을 뺀 추정
           { id: 'sk_on_30', group: 'current', name: 'T끼리 온가족할인 (30년 이상 / 50%)', isRate: true, rate: 0.5, isPenaltyWaived: true, desc: '3년 약정 기준가의 50% 감면 (★결합할인 위약금 전액 면제)' },
           { id: 'sk_on_20', group: 'current', name: 'T끼리 온가족할인 (20~30년 / 30%)', isRate: true, rate: 0.3, isPenaltyWaived: true, desc: '3년 약정 기준가의 30% 감면 (★결합할인 위약금 전액 면제)' },
@@ -343,7 +344,7 @@
     const mIntPlan = Math.max(0, intObj.noContract - intObj.price) * vx;
     let mTvPlan = Math.max(0, tvObj.noContract - tvObj.price); if (two) mTvPlan += Math.max(0, tv2.noContract - tv2.price);
     let mIntBund = (bundleObj.isPenaltyWaived || bundleObj.noWirePenalty) ? 0 : wire; if (bundleObj.hasMobilePenalty) mIntBund += mobile;   // 2026-11 LG 해지 조회 2건: 인터넷 결합할인(-5,500)은 반환금에 없음
-    const mTvBund = bundleObj.isPenaltyWaived ? 0 : tvDisc;
+    const mTvBund = bundleObj.isPenaltyWaived ? 0 : (c.tv2FullPlan && two && tv2.price > 0 ? tvDisc - tv2.discount : tvDisc);   // 📺 SK 해지 조회: TV 결합 반환금은 1대분만
     const mWifi = Math.max(0, wifiObj.noContract - wifiObj.price) * vx; let mStb = Math.max(0, stbObj.noContract - stbObj.price); if (two) mStb += Math.max(0, stb2.noContract - stb2.price);
     const ptype = o.ptype || autoPtype(ck, o.start) || '5';
     // 📺 TV 약정 시작일이 따로면 (o.tvStart) TV 요금 · TV 결합 · 셋톱은 그 날짜로
@@ -377,5 +378,5 @@
     });
     return CARRIER_DATA;
   }
-  g.WiredCalc = { ver: '2026-11-23', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
+  g.WiredCalc = { ver: '2026-12-12', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
 })(typeof window !== 'undefined' ? window : globalThis);
