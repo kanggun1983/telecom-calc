@@ -164,7 +164,7 @@
         bundles: [
           { id: 'lg_wire_only', group: 'current', noWirePenalty: true, name: '무선결합 미적용 (인터넷+TV 유선결합)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 -5,500원 + TV -2,200원 유선결합 할인 적용', default: true },
           { id: 'lg_cham', group: 'current', noWirePenalty: true, name: '참 쉬운 가족결합 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 9900, 1000: 13200, 2500: 13200 }, mobileDisc: 0, desc: '인터넷 결합할인 100M · 200M 5,500 · 500M 9,900 · 1G 13,200 (인터넷 요금에서) · 휴대폰 할인은 회선 수 · 요금제마다 달라서 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 9,900 (500M) · 모바일 결합 할인액 6,600 (2회선 지정할인) — 예전엔 9,900을 휴대폰 할인으로 넣었어요
-          { id: 'lg_together', group: 'current', noWirePenalty: true, name: 'U+투게더 결합', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDiscSpeed: { 100: 11000, 200: 11000, 500: 11000, 1000: 11000, 2500: 11000 }, desc: '인터넷 11,000원 추가할인' },
+          { id: 'lg_together', group: 'current', noWirePenalty: true, name: 'U+투게더 결합', wireDisc: { 100: 5500, 200: 5500, 500: 11000, 1000: 11000, 2500: 11000 }, mobileDisc: 0, desc: '인터넷 결합할인 500M 이상 11,000 (인터넷 요금에서) · 100M · 200M 5,500 · 휴대폰 할인은 인원 · 요금제마다 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 11,000 (500M 이상만) · 모바일 20,000 (2인 균등 10,000씩) — 예전엔 11,000을 휴대폰 할인으로 넣었어요
           { id: 'lg_legacy_home', group: 'legacy', name: '[구] 한방에Home (한방에홈 1/2)', wireDisc: { 100: 8800, 200: 8800, 500: 11000, 1000: 11000, 2500: 11000 }, mobileDisc: 0, desc: '인터넷 정액 감면 (100M: -8,800원 / 500M·1G: -11,000원)' },
           { id: 'lg_legacy_love', group: 'legacy', name: '[구] 가족무한사랑 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 5500, hasMobilePenalty: true, desc: '인터넷 -5,500원 + 모바일 총액구간별 할인' },
           { id: 'lg_legacy_yo', group: 'legacy', name: '[구] 한방에yo (한방에YO)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 기본할인 유지 (모바일 청구서에서 회선당 할인)' }
@@ -380,5 +380,5 @@
     });
     return CARRIER_DATA;
   }
-  g.WiredCalc = { ver: '2026-12-12c', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
+  g.WiredCalc = { ver: '2026-12-12d', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
 })(typeof window !== 'undefined' ? window : globalThis);
