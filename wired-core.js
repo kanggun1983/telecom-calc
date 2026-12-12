@@ -83,7 +83,7 @@
         bundleTitle: '📱 KT 결합할인 선택 (3년 약정)',
         bundles: [
           { id: 'kt_wire_only', group: 'current', name: '무선결합 미적용 (인터넷+TV 유선결합)', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 -5,500원 + TV 결합할인 적용', default: true },
-          { id: 'kt_total', group: 'current', name: '총액 결합할인 (모바일 결합)', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDiscSpeed: { 100: 3300, 500: 5500, 1000: 5500, 2500: 5500 }, desc: '인터넷 총 8.8천~1.1만원 할인 (유선 -5,500 + 모바일기여분)' },
+          { id: 'kt_total', group: 'current', name: '총액 결합할인 (모바일 결합)', wireDisc: { 100: 8800, 500: 11000, 1000: 11000, 2500: 11000 }, wirePen: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 결합할인 (인터넷 요금에서): 슬림 8,800 · 베이직 · 에센스 · 프리미엄 11,000 (총액표 인터넷 할인 + 추가 결합 5,500) · 휴대폰 할인은 가족 월정액 합계로 따로' },   // 🩹 2026-12 product.kt.com 총액 결합할인 표: 인터넷 할인 5,500 (슬림 3,300 · 가족 합계 64,900원 이상이면 5,500) + 인터넷+모바일 추가 결합 5,500 · 모바일 할인은 가족 월정액 합계 구간 (5,500 · 16,610 · 22,110 · 27,610) — 예전엔 인터넷 할인 일부를 휴대폰 할인 칸에 넣었어요
           { id: 'kt_single', group: 'current', name: '프리미엄 싱글결합 (모바일 25% 전용)', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 유선 -5,500원 (모바일 청구서에서 월 25% 추가할인)' },
           { id: 'kt_family_50', group: 'current', name: '패밀리 결합 (모회선 50% 할인)', isRate: true, rate: 0.5, isPenaltyWaived: true, desc: '3년 약정 기준가의 50% 감면 (★결합할인 위약금 면제)' },
           { id: 'kt_legacy_olleh', group: 'legacy', name: '[구] 인터넷 뭉치면올레 (2회선 이상)', wireDisc: { 100: 22000, 500: 27500, 1000: 27500, 2500: 27500 }, mobileDisc: 0, desc: '100M 인터넷 무료(-22,000원) / 500M(-27,500원 할인)' },
@@ -163,7 +163,7 @@
         bundleTitle: '📱 LG 결합할인 선택 (3년 약정)',
         bundles: [
           { id: 'lg_wire_only', group: 'current', noWirePenalty: true, name: '무선결합 미적용 (인터넷+TV 유선결합)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 -5,500원 + TV -2,200원 유선결합 할인 적용', default: true },
-          { id: 'lg_cham', group: 'current', noWirePenalty: true, name: '참 쉬운 가족결합 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 9900, 1000: 13200, 2500: 13200 }, mobileDisc: 0, desc: '인터넷 결합할인 100M · 200M 5,500 · 500M 9,900 · 1G 13,200 (인터넷 요금에서) · 휴대폰 할인은 회선 수 · 요금제마다 달라서 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 9,900 (500M) · 모바일 결합 할인액 6,600 (2회선 지정할인) — 예전엔 9,900을 휴대폰 할인으로 넣었어요
+          { id: 'lg_cham', group: 'current', noWirePenalty: true, name: '참 쉬운 가족결합 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 9900, 1000: 13200, 2500: 13200 }, tvBundleDisc: 5500, tvBundleName: 'TV 결합 인터넷 할인', mobileDisc: 0, desc: '인터넷 결합할인 100M · 200M 5,500 · 500M 9,900 · 1G 13,200 + TV 있으면 5,500 더 (인터넷 요금에서) · 휴대폰 할인은 회선 수 · 요금제마다 달라서 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 9,900 (500M) · 모바일 결합 할인액 6,600 (2회선 지정할인) — 예전엔 9,900을 휴대폰 할인으로 넣었어요   // 🩹 2026-12-12 LG 청약 안내서: 인터넷 33,000 − 참쉬운 9,900 − TV 결합 시 5,500 = 17,600 (반환금엔 안 넣음 · LG 해지 조회 기준)
           { id: 'lg_together', group: 'current', noWirePenalty: true, name: 'U+투게더 결합', wireDisc: { 100: 5500, 200: 5500, 500: 11000, 1000: 11000, 2500: 11000 }, mobileDisc: 0, desc: '인터넷 결합할인 500M 이상 11,000 (인터넷 요금에서) · 100M · 200M 5,500 · 휴대폰 할인은 인원 · 요금제마다 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 11,000 (500M 이상만) · 모바일 20,000 (2인 균등 10,000씩) — 예전엔 11,000을 휴대폰 할인으로 넣었어요
           { id: 'lg_legacy_home', group: 'legacy', name: '[구] 한방에Home (한방에홈 1/2)', wireDisc: { 100: 8800, 200: 8800, 500: 11000, 1000: 11000, 2500: 11000 }, mobileDisc: 0, desc: '인터넷 정액 감면 (100M: -8,800원 / 500M·1G: -11,000원)' },
           { id: 'lg_legacy_love', group: 'legacy', name: '[구] 가족무한사랑 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 5500, hasMobilePenalty: true, desc: '인터넷 -5,500원 + 모바일 총액구간별 할인' },
@@ -345,7 +345,8 @@
     const vx = c.vatExNet ? 1 / 1.1 : 1;   // 💸 SK: 인터넷 · 와이파이는 부가세 빼고
     const mIntPlan = Math.max(0, intObj.noContract - intObj.price) * vx;
     let mTvPlan = Math.max(0, tvObj.noContract - tvObj.price); if (two) mTvPlan += Math.max(0, tv2.noContract - tv2.price);
-    let mIntBund = (bundleObj.isPenaltyWaived || bundleObj.noWirePenalty) ? 0 : wire; if (bundleObj.hasMobilePenalty) mIntBund += mobile;   // 2026-11 LG 해지 조회 2건: 인터넷 결합할인(-5,500)은 반환금에 없음
+    const wPen = bundleObj.wirePen ? (bundleObj.wirePen[intObj.speed] ?? bundleObj.wirePen[500] ?? wire) : wire;   // 🩹 KT 총액: 반환금은 예전처럼 5,500 기준 (할인 칸만 옮김 · 반환금 확인 전)
+    let mIntBund = (bundleObj.isPenaltyWaived || bundleObj.noWirePenalty) ? 0 : wPen; if (bundleObj.hasMobilePenalty) mIntBund += mobile;   // 2026-11 LG 해지 조회 2건: 인터넷 결합할인(-5,500)은 반환금에 없음
     const mTvBund = bundleObj.isPenaltyWaived ? 0 : (c.tv2FullPlan && two && tv2.price > 0 ? tvDisc - tv2.discount : tvDisc);   // 📺 SK 해지 조회: TV 결합 반환금은 1대분만
     const mWifi = Math.max(0, wifiObj.noContract - wifiObj.price) * vx; let mStb = Math.max(0, stbObj.noContract - stbObj.price); if (two) mStb += Math.max(0, stb2.noContract - stb2.price);
     const ptype = o.ptype || autoPtype(ck, o.start) || '5';
@@ -380,5 +381,5 @@
     });
     return CARRIER_DATA;
   }
-  g.WiredCalc = { ver: '2026-12-12d', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
+  g.WiredCalc = { ver: '2026-12-12f', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
 })(typeof window !== 'undefined' ? window : globalThis);
