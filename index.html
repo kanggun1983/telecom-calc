@@ -445,7 +445,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   </div>
 </div>
 
-<script src="wired-core.js?v=12"></script>
+<script src="wired-core.js?v=13"></script>
 <script>
 const CARRIER_DATA = WiredCalc.CARRIER_DATA;   // 🧮 상품표 · 산식은 wired-core.js (강CRM과 같이 써요)
 
@@ -637,7 +637,7 @@ function compute() {
   if (S.tvCount === 2) mTvPlan += Math.max(0, tv2Obj.noContract - tv2Obj.price);
   let mIntBund = (bundleObj.isPenaltyWaived || bundleObj.noWirePenalty || tvOnly) ? 0 : wire;   // LG 인터넷 결합할인은 반환금 없음 (통신사 조회 확인)
   if (bundleObj.hasMobilePenalty) mIntBund += mobile;
-  let mTvBund = bundleObj.isPenaltyWaived ? 0 : tvDisc;
+  let mTvBund = bundleObj.isPenaltyWaived ? 0 : ((CARRIER_DATA[ck] || {}).tv2FullPlan && S.tvCount === 2 && tv2Obj.price > 0 ? tvDisc - (tv2Obj.discount || 0) : tvDisc);   // 📺 SK 해지 조회: TV 결합 반환금은 1대분만
   // 🧰 장비는 공유기(인터넷 날짜) · 셋톱(TV 날짜)으로 나눠서
   let mWifi = tvOnly ? 0 : Math.max(0, wifiObj.noContract - wifiObj.price) * vx;
   let mStb = Math.max(0, stbObj.noContract - stbObj.price);
