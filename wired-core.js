@@ -220,6 +220,8 @@
         },
         tv: [
           { id: 'lg_prem', name: '프리미엄 TV (257ch)', price: 18700, discountPrice: 16500, noContract: 22000, discount: 2200, default: true },
+          { id: 'lg_pass_prem', name: '프리미엄 방송패스 (257ch)', price: 24200, discountPrice: 22000, noContract: 27500, discount: 2200 },   // 📺 2026-12 LG 가입 화면 (3년 24,200 · 지상파 · JTBC 다시보기 무제한) · 무약정은 프리미엄과 같은 차이(3,300)로 추정
+          { id: 'lg_pass_basic', name: '기본형 방송패스 (222ch)', price: 22000, discountPrice: 19800, noContract: 25300, discount: 2200 },   // 📺 2026-12 LG 가입 화면 (3년 22,000) · 무약정 추정
           { id: 'lg_adv', name: '고급형 TV (235ch)', price: 17600, discountPrice: 15400, noContract: 20900, discount: 2200 },
           { id: 'lg_basic', name: '기본형 TV (222ch)', price: 16500, discountPrice: 14300, noContract: 23100, discount: 2200 },   // 무약정 2026-11 매장 시스템 기본료 (예전 20900)
           { id: 'lg_tv_basic211', name: '베이직 TV (211ch)', price: 14300, discountPrice: 12100, noContract: 17600, discount: 2200 },
@@ -378,5 +380,5 @@
     });
     return CARRIER_DATA;
   }
-  g.WiredCalc = { ver: '2026-12-12', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
+  g.WiredCalc = { ver: '2026-12-12b', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
 })(typeof window !== 'undefined' ? window : globalThis);
