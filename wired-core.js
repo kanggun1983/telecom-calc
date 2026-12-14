@@ -84,7 +84,7 @@
         bundles: [
           { id: 'kt_wire_only', group: 'current', name: '무선결합 미적용 (인터넷+TV 유선결합)', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 -5,500원 + TV 결합할인 적용', default: true },
           { id: 'kt_total', group: 'current', name: '총액 결합할인 (모바일 결합)', wireDisc: { 100: 8800, 500: 11000, 1000: 11000, 2500: 11000 }, noWirePenalty: true, mobileDisc: 0, desc: '인터넷 결합할인 (인터넷 요금에서): 슬림 8,800 · 베이직 · 에센스 · 프리미엄 11,000 (총액표 인터넷 할인 + 추가 결합 5,500) · 휴대폰 할인은 가족 월정액 합계로 따로' },   // 🩹 2026-12 product.kt.com 총액 결합할인 표: 인터넷 할인 5,500 (슬림 3,300 · 가족 합계 64,900원 이상이면 5,500) + 인터넷+모바일 추가 결합 5,500 · 모바일 할인은 가족 월정액 합계 구간 (5,500 · 16,610 · 22,110 · 27,610) — 예전엔 인터넷 할인 일부를 휴대폰 할인 칸에 넣었어요   // 🩹 2026-12 KT 결합서비스 이용약관(2025.7.1 시행) 할인반환금: '나. 유무선 결합'의 총액 결합 할인반환금 없음 · 2017.6.30 이후 유무선 결합은 모바일 결합 기간의 인터넷 결합할인도 반환금 없음 (TV 결합할인은 그대로)
-          { id: 'kt_single', group: 'current', name: '프리미엄 싱글결합 (모바일 25% 전용)', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 유선 -5,500원 (모바일 청구서에서 월 25% 추가할인)' },
+          { id: 'kt_single', group: 'current', name: '프리미엄 싱글결합 (모바일 25% 전용)', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, noWirePenalty: true, mobileDisc: 0, desc: '인터넷 유선 -5,500원 (모바일 청구서에서 월 25% 추가할인)' },   // 🩹 2026-12 KT 결합 약관(2025.7.1): 2017.6.30 이후 '유무선 결합'은 모바일이 결합된 기간의 인터넷 결합할인 반환금 없음 (프리미엄 싱글결합 = 유무선 결합 ④) · TV 결합할인 반환금은 그대로
           { id: 'kt_family_50', group: 'current', name: '패밀리 결합 (모회선 50% 할인)', isRate: true, rate: 0.5, isPenaltyWaived: true, desc: '3년 약정 기준가의 50% 감면 (★결합할인 위약금 면제)' },
           { id: 'kt_legacy_olleh', group: 'legacy', name: '[구] 인터넷 뭉치면올레 (2회선 이상)', wireDisc: { 100: 22000, 500: 27500, 1000: 27500, 2500: 27500 }, mobileDisc: 0, desc: '100M 인터넷 무료(-22,000원) / 500M(-27,500원 할인)' },
           { id: 'kt_legacy_lte', group: 'legacy', name: '[구] LTE 뭉치면올레', wireDisc: { 100: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 5500, hasMobilePenalty: true, desc: '인터넷 -5,500원 + 모바일 요금제별 할인' },
@@ -387,5 +387,5 @@
     });
     return CARRIER_DATA;
   }
-  g.WiredCalc = { ver: '2026-12-14c', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, tvBundleOf, guess, estimate, applyCustom, listOf };
+  g.WiredCalc = { ver: '2026-12-14d', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, tvBundleOf, guess, estimate, applyCustom, listOf };
 })(typeof window !== 'undefined' ? window : globalThis);
