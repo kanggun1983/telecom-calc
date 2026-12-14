@@ -162,9 +162,9 @@
         tv2FullPlan: true,   // 📺 2026-11 할인상세내역 확인: 2번째 TV · 셋톱도 약정할인 · 셋톱 임대료 할인은 1대분 그대로 (50%는 '추가 할인'으로 따로) → 반환금은 1대분 할인으로   // 📺 2026-11 청구서 확인: 2번째 TV는 TV 결합할인(-2,200)이 없음 (1대분만)
         bundleTitle: '📱 LG 결합할인 선택 (3년 약정)',
         bundles: [
-          { id: 'lg_wire_only', group: 'current', noWirePenalty: true, name: '무선결합 미적용 (인터넷+TV 유선결합)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 -5,500원 + TV -2,200원 유선결합 할인 적용', default: true },
-          { id: 'lg_cham', group: 'current', noWirePenalty: true, name: '참 쉬운 가족결합 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 9900, 1000: 13200, 2500: 13200 }, tvBundleDisc: 5500, tvBundleName: 'TV 결합 인터넷 할인', mobileDisc: 0, desc: '인터넷 결합할인 100M · 200M 5,500 · 500M 9,900 · 1G 13,200 + TV 있으면 5,500 더 (인터넷 요금에서) · 휴대폰 할인은 회선 수 · 요금제마다 달라서 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 9,900 (500M) · 모바일 결합 할인액 6,600 (2회선 지정할인) — 예전엔 9,900을 휴대폰 할인으로 넣었어요   // 🩹 2026-12-12 LG 청약 안내서: 인터넷 33,000 − 참쉬운 9,900 − TV 결합 시 5,500 = 17,600 (반환금엔 안 넣음 · LG 해지 조회 기준)
-          { id: 'lg_together', group: 'current', noWirePenalty: true, name: 'U+투게더 결합', wireDisc: { 100: 5500, 200: 5500, 500: 11000, 1000: 11000, 2500: 11000 }, tvBundleDisc: 5500, tvBundleName: 'TV 결합 인터넷 할인', mobileDisc: 0, desc: '인터넷 결합할인 500M 이상 11,000 (인터넷 요금에서) · 100M · 200M 5,500 + TV 있으면 5,500 더 · 휴대폰 할인은 인원 · 요금제마다 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 11,000 (500M 이상만) · 모바일 20,000 (2인 균등 10,000씩) — 예전엔 11,000을 휴대폰 할인으로 넣었어요   // 🩹 2026-12-14 LG 가입 화면 (프리미엄 안심 500M + 기본형 TV + UHD4): 인터넷 37,400 − TV 결합 5,500 − 투게더 11,000 = 20,900 · 결합 후 39,600 (반환금엔 안 넣음)
+          { id: 'lg_wire_only', group: 'current', noWirePenalty: true, name: '무선결합 미적용 (인터넷+TV 유선결합)', wireDisc: { 100: 0, 200: 0, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 -5,500원 (500M 이상) + TV -2,200원 유선결합 할인 적용', default: true },
+          { id: 'lg_cham', group: 'current', noWirePenalty: true, name: '참 쉬운 가족결합 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 9900, 1000: 13200, 2500: 13200 }, tvBundleDisc: 5500, tvBundleMinSpeed: 500, tvBundleName: 'TV 결합 인터넷 할인', mobileDisc: 0, desc: '인터넷 결합할인 100M · 200M 5,500 · 500M 9,900 · 1G 13,200 + TV 있으면 5,500 더 (500M 이상) (인터넷 요금에서) · 휴대폰 할인은 회선 수 · 요금제마다 달라서 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 9,900 (500M) · 모바일 결합 할인액 6,600 (2회선 지정할인) — 예전엔 9,900을 휴대폰 할인으로 넣었어요   // 🩹 2026-12-12 LG 청약 안내서: 인터넷 33,000 − 참쉬운 9,900 − TV 결합 시 5,500 = 17,600 (반환금엔 안 넣음 · LG 해지 조회 기준)
+          { id: 'lg_together', group: 'current', noWirePenalty: true, name: 'U+투게더 결합', wireDisc: { 100: 0, 200: 0, 500: 11000, 1000: 11000, 2500: 11000 }, tvBundleDisc: 5500, tvBundleMinSpeed: 500, tvBundleName: 'TV 결합 인터넷 할인', mobileDisc: 0, desc: '인터넷 결합할인 500M 이상 11,000 + TV 있으면 5,500 더 (인터넷 요금에서) · 100M · 200M은 인터넷 할인 없음 · 휴대폰 할인은 인원 · 요금제마다 따로' },   // 🩹 2026-12 LG 가입 화면: 인터넷 결합 할인액 11,000 (500M 이상만) · 모바일 20,000 (2인 균등 10,000씩) — 예전엔 11,000을 휴대폰 할인으로 넣었어요   // 🩹 2026-12-14 LG 가입 화면 (프리미엄 안심 500M + 기본형 TV + UHD4): 인터넷 37,400 − TV 결합 5,500 − 투게더 11,000 = 20,900 · 결합 후 39,600 (반환금엔 안 넣음)
           { id: 'lg_legacy_home', group: 'legacy', name: '[구] 한방에Home (한방에홈 1/2)', wireDisc: { 100: 8800, 200: 8800, 500: 11000, 1000: 11000, 2500: 11000 }, mobileDisc: 0, desc: '인터넷 정액 감면 (100M: -8,800원 / 500M·1G: -11,000원)' },
           { id: 'lg_legacy_love', group: 'legacy', name: '[구] 가족무한사랑 (유무선 결합)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 5500, hasMobilePenalty: true, desc: '인터넷 -5,500원 + 모바일 총액구간별 할인' },
           { id: 'lg_legacy_yo', group: 'legacy', name: '[구] 한방에yo (한방에YO)', wireDisc: { 100: 5500, 200: 5500, 500: 5500, 1000: 5500, 2500: 5500 }, mobileDisc: 0, desc: '인터넷 기본할인 유지 (모바일 청구서에서 회선당 할인)' }
@@ -279,9 +279,15 @@
   function bundleDiscounts(bundle, intObj) {
     if (bundle.isRate && bundle.rate) return { wire: 0, mobile: Math.round(intObj.price * bundle.rate) };
     const sp = intObj.speed || 500;
-    const wire = bundle.wireDisc ? (bundle.wireDisc[sp] || bundle.wireDisc[500] || 0) : 0;
+    const wire = bundle.wireDisc ? (sp in bundle.wireDisc ? bundle.wireDisc[sp] : (bundle.wireDisc[500] || 0)) : 0;
     const mobile = bundle.mobileDiscSpeed ? (sp in bundle.mobileDiscSpeed ? bundle.mobileDiscSpeed[sp] : (bundle.mobileDiscSpeed[500] || 0)) : (bundle.mobileDisc || 0);   // 0원도 그대로 (예전엔 0이면 500M 값으로 바뀜)
     return { wire, mobile };
+  }
+  // 📺 결합에서 주는 TV 할인 (SK 요즘가족 1,100 · LG TV 결합 인터넷 할인 5,500은 500M 이상만 — 2026-12 LG 가입 화면 100M · 200M 0원)
+  function tvBundleOf(bundle, intObj) {
+    if (!bundle || !bundle.tvBundleDisc) return 0;
+    if (bundle.tvBundleMinSpeed && (intObj && intObj.speed || 500) < bundle.tvBundleMinSpeed) return 0;
+    return bundle.tvBundleDisc;
   }
   const dflt = (list) => (list || []).find(x => x.default) || (list || [])[0];
   const pd = (v) => { const [y, m, d] = String(v).split('-').map(Number); return new Date(y, m - 1, d); };
@@ -340,7 +346,7 @@
     let base = intObj.price + wifiObj.price + tvObj.price + stbObj.price; if (two) base += tv2.price + stb2.price;
     let tvDisc = (tvObj.price > 0 && intObj.price > 0) ? (tvObj.discount || 0) : 0; if (two && tv2.price > 0) tvDisc += tv2.discount;
     const { wire, mobile } = bundleDiscounts(bundleObj, intObj);
-    const tvB = (tvObj.price > 0 && intObj.price > 0) ? (bundleObj.tvBundleDisc || 0) : 0;   // 📺 결합에서 주는 TV 할인 (SK 요즘가족 1,100 · 반환금엔 안 넣음)
+    const tvB = (tvObj.price > 0 && intObj.price > 0) ? tvBundleOf(bundleObj, intObj) : 0;   // 📺 결합에서 주는 TV 할인 (SK 요즘가족 1,100 · 반환금엔 안 넣음)
     const monthly = Math.max(0, base - tvDisc - tvB - wire - mobile);
     const vx = c.vatExNet ? 1 / 1.1 : 1;   // 💸 SK: 인터넷 · 와이파이는 부가세 빼고
     const mIntPlan = Math.max(0, intObj.noContract - intObj.price) * vx;
@@ -381,5 +387,5 @@
     });
     return CARRIER_DATA;
   }
-  g.WiredCalc = { ver: '2026-12-14a', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, guess, estimate, applyCustom, listOf };
+  g.WiredCalc = { ver: '2026-12-14b', CARRIER_DATA, BASE, DAY_M, OLD_RATE_TABLE, penalty, autoPtype, bundleDiscounts, tvBundleOf, guess, estimate, applyCustom, listOf };
 })(typeof window !== 'undefined' ? window : globalThis);

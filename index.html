@@ -445,7 +445,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   </div>
 </div>
 
-<script src="wired-core.js?v=19"></script>
+<script src="wired-core.js?v=20"></script>
 <script>
 const CARRIER_DATA = WiredCalc.CARRIER_DATA;   // 🧮 상품표 · 산식은 wired-core.js (강CRM과 같이 써요)
 
@@ -572,9 +572,15 @@ function getSel() {
 function bundleDiscounts(bundle, intObj) {
   if (bundle.isRate && bundle.rate) return { wire: 0, mobile: Math.round(intObj.price * bundle.rate) };
   const sp = intObj.speed || 500;
-  const wire = bundle.wireDisc ? (bundle.wireDisc[sp] || bundle.wireDisc[500] || 0) : 0;
+  const wire = bundle.wireDisc ? (sp in bundle.wireDisc ? bundle.wireDisc[sp] : (bundle.wireDisc[500] || 0)) : 0;
   const mobile = bundle.mobileDiscSpeed ? (sp in bundle.mobileDiscSpeed ? bundle.mobileDiscSpeed[sp] : (bundle.mobileDiscSpeed[500] || 0)) : (bundle.mobileDisc || 0);   // 0원도 그대로 (예전엔 0이면 500M 값으로 바뀜)
   return { wire, mobile };
+}
+
+function tvBundleOf(bundle, intObj) {   // 📺 LG TV 결합 인터넷 할인은 500M 이상만
+  if (!bundle || !bundle.tvBundleDisc) return 0;
+  if (bundle.tvBundleMinSpeed && ((intObj && intObj.speed) || 500) < bundle.tvBundleMinSpeed) return 0;
+  return bundle.tvBundleDisc;
 }
 
 function findInt(c, id) { for (const k in c.internet) { const f = c.internet[k].find(x => x.id === id); if (f) return f; } return c.internet[c.tabs[0].id]?.[0] || { price: 0, speed: 500 }; }
@@ -588,7 +594,7 @@ function monthlyFor(ck, intId, tvId, stbId, bundleId) {
   let tvD = (tv.price > 0 && i.price > 0) ? (tv.discount || 0) : 0;
   if (S.tvCount === 2) { sub += Math.round((tv.price || 0) * .5) + Math.round((stb.price || 0) * .5); if (!c.tv2NoDisc) tvD += Math.round((tv.discount || 0) * .5); }
   const { wire, mobile } = bundleDiscounts(b, i);
-  if (tv.price > 0 && i.price > 0) tvD += (b.tvBundleDisc || 0);
+  if (tv.price > 0 && i.price > 0) tvD += tvBundleOf(b, i);
   return Math.max(0, sub - tvD - wire - mobile);
 }
 
@@ -623,7 +629,7 @@ function compute() {
   let tvDisc = (tvObj.price > 0 && intObj.price > 0) ? (tvObj.discount || 0) : 0;
   if (S.tvCount === 2 && tv2Obj.price > 0) tvDisc += (tv2Obj.discount || 0);
   const { wire, mobile } = bundleDiscounts(bundleObj, intObj);
-  const tvB = (tvObj.price > 0 && intObj.price > 0) ? (bundleObj.tvBundleDisc || 0) : 0;   // 📺 결합에서 주는 TV 할인 (SK 요즘가족)
+  const tvB = (tvObj.price > 0 && intObj.price > 0) ? tvBundleOf(bundleObj, intObj) : 0;   // 📺 결합에서 주는 TV 할인 (SK 요즘가족)
   const totalDisc = tvDisc + tvB + wire + mobile;
   let monthly = Math.max(0, base - totalDisc);
   const manual = $('manualToggle').checked;
